@@ -46,8 +46,8 @@
                     android:id="@+id/txtOwnerStatus"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/status_owner_inactive"
-                    android:textColor="@color/warning_amber"
+                    android:text="@string/status_normal_mode"
+                    android:textColor="@color/text_secondary"
                     android:textSize="12sp" />
             </LinearLayout>
 
@@ -61,7 +61,7 @@
                 android:text="@string/btn_select"
                 android:textColor="@color/ice_blue"
                 android:textSize="13sp"
-                android:visibility="gone"
+                android:visibility="visible"
                 app:cornerRadius="10dp"
                 app:icon="@drawable/ic_checklist"
                 app:iconSize="16dp"
@@ -74,128 +74,7 @@
             android:layout_height="1dp"
             android:background="@color/border_subtle" />
 
-        <!-- Device Owner Setup View (shown when not Device Owner) -->
-        <ScrollView
-            android:id="@+id/layoutSetup"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
-            android:fillViewport="true"
-            android:padding="16dp"
-            android:visibility="gone">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:background="@drawable/bg_app_card"
-                    android:orientation="vertical"
-                    android:padding="20dp">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
-
-                        <ImageView
-                            android:layout_width="28dp"
-                            android:layout_height="28dp"
-                            android:contentDescription="@null"
-                            android:src="@drawable/ic_snowflake" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="10dp"
-                            android:text="@string/setup_title"
-                            android:textColor="@color/text_primary"
-                            android:textSize="19sp"
-                            android:textStyle="bold" />
-                    </LinearLayout>
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
-                        android:lineSpacingExtra="3dp"
-                        android:text="@string/setup_subtitle"
-                        android:textColor="@color/text_secondary"
-                        android:textSize="14sp" />
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="16dp"
-                        android:lineSpacingExtra="3dp"
-                        android:text="@string/setup_step_1"
-                        android:textColor="@color/text_primary"
-                        android:textSize="13.5sp" />
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
-                        android:lineSpacingExtra="3dp"
-                        android:text="@string/setup_step_2"
-                        android:textColor="@color/text_primary"
-                        android:textSize="13.5sp" />
-
-                    <TextView
-                        android:id="@+id/txtAdbCommand"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="10dp"
-                        android:background="@drawable/bg_command_box"
-                        android:fontFamily="monospace"
-                        android:padding="14dp"
-                        android:text="@string/setup_adb_command"
-                        android:textColor="@color/ice_blue"
-                        android:textIsSelectable="true"
-                        android:textSize="13sp" />
-
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnCopyCommand"
-                        android:layout_width="match_parent"
-                        android:layout_height="46dp"
-                        android:layout_marginTop="12dp"
-                        android:backgroundTint="@color/ice_blue"
-                        android:text="@string/btn_copy_command"
-                        android:textColor="@color/ice_on_primary"
-                        android:textStyle="bold"
-                        app:cornerRadius="10dp"
-                        app:icon="@drawable/ic_copy"
-                        app:iconGravity="textStart"
-                        app:iconTint="@color/ice_on_primary" />
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="14dp"
-                        android:lineSpacingExtra="3dp"
-                        android:text="@string/setup_step_3"
-                        android:textColor="@color/text_primary"
-                        android:textSize="13.5sp" />
-
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnVerifyOwner"
-                        style="@style/Widget.Material3.Button.OutlinedButton"
-                        android:layout_width="match_parent"
-                        android:layout_height="46dp"
-                        android:layout_marginTop="14dp"
-                        android:text="@string/btn_verify_owner"
-                        android:textColor="@color/ice_blue"
-                        app:cornerRadius="10dp"
-                        app:strokeColor="@color/ice_blue_border" />
-                </LinearLayout>
-            </LinearLayout>
-        </ScrollView>
-
-        <!-- Main Workspace (shown when Device Owner is active) -->
+        <!-- Main Workspace -->
         <LinearLayout
             android:id="@+id/layoutMain"
             android:layout_width="match_parent"
@@ -219,7 +98,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="@string/status_owner_active"
+                    android:text="@string/status_normal_mode"
                     android:textColor="@color/text_secondary"
                     android:textSize="13sp" />
 
@@ -233,6 +112,7 @@
                     android:text="@string/btn_remove_owner"
                     android:textColor="@color/danger_red"
                     android:textSize="12.5sp"
+                    android:visibility="gone"
                     app:icon="@drawable/ic_shield_off"
                     app:iconPadding="6dp"
                     app:iconSize="15dp"

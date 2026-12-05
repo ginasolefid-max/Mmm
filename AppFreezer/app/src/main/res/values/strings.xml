@@ -4,20 +4,8 @@
     <string name="device_admin_description">Allows App Freezer to freeze and unfreeze selected user apps while preserving their saved data.</string>
 
     <string name="status_owner_active">Device Owner active</string>
-    <string name="status_owner_inactive">Device Owner not active</string>
+    <string name="status_normal_mode">Installed user apps</string>
     <string name="status_frozen_count">%1$d frozen</string>
-
-    <string name="setup_title">Activate Device Owner</string>
-    <string name="setup_subtitle">App Freezer uses Android Device Owner rights to freeze apps offline without root. Frozen apps cannot run, send notifications, or use data, while keeping all app data intact.</string>
-    <string name="setup_step_1">1. Temporarily remove all Google, work, and other user accounts in Settings &gt; Passwords &amp; accounts (you can sign back in immediately after).</string>
-    <string name="setup_step_2">2. Run this command via ADB or Termux wireless debugging:</string>
-    <string name="setup_adb_command">adb shell dpm set-device-owner com.example.freezer/.AdminReceiver</string>
-    <string name="setup_step_3">3. Tap Verify Status below once the command prints Success.</string>
-    <string name="btn_copy_command">Copy command</string>
-    <string name="btn_verify_owner">Verify Device Owner</string>
-    <string name="msg_command_copied">ADB command copied to clipboard</string>
-    <string name="msg_owner_not_yet">Device Owner is not active yet. Run the ADB command first.</string>
-    <string name="msg_owner_activated">Device Owner active</string>
 
     <string name="search_hint">Search apps or packages...</string>
     <string name="tab_all_apps">All Apps</string>

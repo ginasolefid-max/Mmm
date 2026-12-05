@@ -1,8 +1,5 @@
 package com.example.freezer
 
-import android.content.ClipData
-import android.content.ClipboardManager
-import android.content.Context
 import android.content.res.ColorStateList
 import android.os.Bundle
 import android.os.Handler
@@ -13,7 +10,6 @@ import android.view.View
 import android.widget.EditText
 import android.widget.ImageButton
 import android.widget.LinearLayout
-import android.widget.ScrollView
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
@@ -42,11 +38,6 @@ class MainActivity : AppCompatActivity() {
     private lateinit var rootCoordinator: View
     private lateinit var txtOwnerStatus: TextView
     private lateinit var btnSelectMode: MaterialButton
-
-    private lateinit var layoutSetup: ScrollView
-    private lateinit var txtAdbCommand: TextView
-    private lateinit var btnCopyCommand: MaterialButton
-    private lateinit var btnVerifyOwner: MaterialButton
 
     private lateinit var layoutMain: LinearLayout
     private lateinit var txtFrozenSummary: TextView
@@ -100,11 +91,6 @@ class MainActivity : AppCompatActivity() {
         txtOwnerStatus = findViewById(R.id.txtOwnerStatus)
         btnSelectMode = findViewById(R.id.btnSelectMode)
 
-        layoutSetup = findViewById(R.id.layoutSetup)
-        txtAdbCommand = findViewById(R.id.txtAdbCommand)
-        btnCopyCommand = findViewById(R.id.btnCopyCommand)
-        btnVerifyOwner = findViewById(R.id.btnVerifyOwner)
-
         layoutMain = findViewById(R.id.layoutMain)
         txtFrozenSummary = findViewById(R.id.txtFrozenSummary)
         btnRemoveOwner = findViewById(R.id.btnRemoveOwner)
@@ -149,25 +135,6 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun setupListeners() {
-        btnCopyCommand.setOnClickListener {
-            val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-            val clip = ClipData.newPlainText(
-                "Device Owner Command",
-                getString(R.string.setup_adb_command)
-            )
-            clipboard.setPrimaryClip(clip)
-            showMessage(getString(R.string.msg_command_copied))
-        }
-
-        btnVerifyOwner.setOnClickListener {
-            if (freezeManager.isDeviceOwner()) {
-                showMessage(getString(R.string.msg_owner_activated))
-                refreshOwnerAndApps()
-            } else {
-                showMessage(getString(R.string.msg_owner_not_yet))
-            }
-        }
-
         btnSelectMode.setOnClickListener {
             if (isSelectionMode) {
                 exitSelectionMode()
@@ -237,22 +204,18 @@ class MainActivity : AppCompatActivity() {
 
     private fun refreshOwnerAndApps() {
         val isOwner = freezeManager.isDeviceOwner()
-        if (!isOwner) {
-            isSelectionMode = false
-            selectedPackages.clear()
-            layoutSetup.visibility = View.VISIBLE
-            layoutMain.visibility = View.GONE
-            btnSelectMode.visibility = View.GONE
-            txtOwnerStatus.text = getString(R.string.status_owner_inactive)
-            txtOwnerStatus.setTextColor(ContextCompat.getColor(this, R.color.warning_amber))
-            return
-        }
-
-        layoutSetup.visibility = View.GONE
         layoutMain.visibility = View.VISIBLE
         btnSelectMode.visibility = View.VISIBLE
-        txtOwnerStatus.text = getString(R.string.status_owner_active)
-        txtOwnerStatus.setTextColor(ContextCompat.getColor(this, R.color.ice_blue))
+
+        if (isOwner) {
+            txtOwnerStatus.text = getString(R.string.status_owner_active)
+            txtOwnerStatus.setTextColor(ContextCompat.getColor(this, R.color.ice_blue))
+            btnRemoveOwner.visibility = View.VISIBLE
+        } else {
+            txtOwnerStatus.text = getString(R.string.status_normal_mode)
+            txtOwnerStatus.setTextColor(ContextCompat.getColor(this, R.color.text_secondary))
+            btnRemoveOwner.visibility = View.GONE
+        }
 
         reloadAppsAsync()
     }
