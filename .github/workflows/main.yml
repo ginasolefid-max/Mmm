@@ -27,10 +27,24 @@ jobs:
           gradle-version: '8.7'
 
       - name: Build Debug APK
-        run: gradle assembleDebug --no-daemon
+        run: |
+          if [ -f "settings.gradle.kts" ] || [ -f "settings.gradle" ]; then
+            PROJECT_DIR="."
+          elif [ -f "AppFreezer/settings.gradle.kts" ]; then
+            PROJECT_DIR="AppFreezer"
+          else
+            FOUND=$(find . -maxdepth 3 \( -name "settings.gradle.kts" -o -name "settings.gradle" \) | head -n 1)
+            if [ -z "$FOUND" ]; then
+              echo "ERROR: No settings.gradle.kts found in this repository. Push the AppFreezer folder (settings.gradle.kts, build.gradle.kts, app/) to your repo first."
+              exit 1
+            fi
+            PROJECT_DIR=$(dirname "$FOUND")
+          fi
+          echo "APK_PATH=$PROJECT_DIR/app/build/outputs/apk/debug/app-debug.apk" >> "$GITHUB_ENV"
+          gradle -p "$PROJECT_DIR" assembleDebug --no-daemon
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: app-freezer-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: ${{ env.APK_PATH }}
