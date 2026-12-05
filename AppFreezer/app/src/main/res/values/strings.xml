@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">App Freezer</string>
+    <string name="device_admin_description">Allows App Freezer to freeze and unfreeze selected user apps while preserving their saved data.</string>
+
+    <string name="status_owner_active">Device Owner active</string>
+    <string name="status_owner_inactive">Device Owner not active</string>
+    <string name="status_frozen_count">%1$d frozen</string>
+
+    <string name="setup_title">Activate Device Owner</string>
+    <string name="setup_subtitle">App Freezer uses Android Device Owner rights to freeze apps offline without root. Frozen apps cannot run, send notifications, or use data, while keeping all app data intact.</string>
+    <string name="setup_step_1">1. Temporarily remove all Google, work, and other user accounts in Settings &gt; Passwords &amp; accounts (you can sign back in immediately after).</string>
+    <string name="setup_step_2">2. Run this command via ADB or Termux wireless debugging:</string>
+    <string name="setup_adb_command">adb shell dpm set-device-owner com.example.freezer/.AdminReceiver</string>
+    <string name="setup_step_3">3. Tap Verify Status below once the command prints Success.</string>
+    <string name="btn_copy_command">Copy command</string>
+    <string name="btn_verify_owner">Verify Device Owner</string>
+    <string name="msg_command_copied">ADB command copied to clipboard</string>
+    <string name="msg_owner_not_yet">Device Owner is not active yet. Run the ADB command first.</string>
+    <string name="msg_owner_activated">Device Owner active</string>
+
+    <string name="search_hint">Search apps or packages...</string>
+    <string name="tab_all_apps">All Apps</string>
+    <string name="tab_freeze_list">Freeze List (%1$d)</string>
+    <string name="tab_frozen">Frozen (%1$d)</string>
+
+    <string name="btn_select">Select</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="btn_freeze_all">Freeze all</string>
+    <string name="btn_unfreeze_all">Unfreeze all</string>
+    <string name="btn_add_to_list">Add to Freeze list</string>
+    <string name="btn_remove_from_list">Remove from list</string>
+    <string name="btn_remove_owner">Remove owner rights</string>
+    <string name="selected_count">%1$d selected</string>
+
+    <string name="badge_frozen">Frozen</string>
+    <string name="badge_freeze_list">Freeze list</string>
+    <string name="empty_apps">No matching apps found.</string>
+    <string name="empty_freeze_list">Your Freeze list is empty. Tap Select or long-press apps to add them.</string>
+    <string name="empty_frozen">No apps are currently frozen.</string>
+
+    <string name="dialog_remove_owner_title">Remove Device Owner rights?</string>
+    <string name="dialog_remove_owner_message">App Freezer will unfreeze all currently frozen apps first so no app remains hidden, then clear Device Owner rights. You can uninstall App Freezer afterward.</string>
+    <string name="dialog_remove_owner_confirm">Unfreeze &amp; Remove</string>
+    <string name="dialog_error_title">Action failed</string>
+    <string name="dialog_ok">OK</string>
+
+    <string name="msg_froze_app">Froze %1$s</string>
+    <string name="msg_unfroze_app">Unfroze %1$s</string>
+    <string name="msg_freeze_all_empty">Your Freeze list is empty. Tap Select to add apps first.</string>
+    <string name="msg_freeze_all_done">Froze %1$d app(s) from Freeze list</string>
+    <string name="msg_freeze_all_partial">Froze %1$d app(s); %2$d skipped or failed</string>
+    <string name="msg_unfreeze_all_empty">No frozen apps to unfreeze.</string>
+    <string name="msg_unfreeze_all_done">Unfroze %1$d app(s)</string>
+    <string name="msg_unfreeze_all_partial">Unfroze %1$d app(s); %2$d failed</string>
+    <string name="msg_added_to_list">Added %1$d app(s) to Freeze list</string>
+    <string name="msg_removed_from_list">Removed %1$d app(s) from Freeze list</string>
+    <string name="msg_owner_removed">All apps unfrozen and Device Owner rights removed.</string>
+</resources>

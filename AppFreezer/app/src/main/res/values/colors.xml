@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_obsidian">#0B1117</color>
+    <color name="bg_surface">#131C26</color>
+    <color name="bg_surface_elevated">#1A2533</color>
+    <color name="bg_frozen_card">#0E151D</color>
+    <color name="border_subtle">#243447</color>
+
+    <color name="ice_blue">#64D2FF</color>
+    <color name="ice_blue_soft">#38BDF8</color>
+    <color name="ice_blue_tint">#142D3E</color>
+    <color name="ice_blue_border">#2B5E7E</color>
+    <color name="ice_on_primary">#061E2B</color>
+
+    <color name="text_primary">#F0F6FC</color>
+    <color name="text_secondary">#8B9EB0</color>
+    <color name="text_frozen">#6E8091</color>
+
+    <color name="warning_amber">#F59E0B</color>
+    <color name="danger_red">#F87171</color>
+    <color name="danger_tint">#2A161A</color>
+</resources>
